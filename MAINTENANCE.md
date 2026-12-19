@@ -44,6 +44,14 @@ javago101.github.io/
 │   └── deep-learning/                 # 专题子目录示例（.ipynb）
 │       ├── _metadata.yml              # 自动赋予 Deep Learning 分类
 │       └── attention-from-scratch.ipynb
+├── _templates/                        # 按学科定制的默认笔记模板（Quarto 构建时自动忽略）
+│   ├── README.md                      # 模板选用与复制命令速查
+│   ├── template_math.tex              # 数学证明型 LaTeX 模板（amsthm）
+│   ├── template_math.qmd              # 数学 Quarto 网页笔记模板（KaTeX + Callout）
+│   ├── template_physics.ipynb         # 物理推导 + 数值仿真 Notebook 模板
+│   ├── template_chemistry.ipynb       # 化学公式 + 常数 + Python 绘图模板
+│   ├── template_humanities.tex        # 历史/人文 LaTeX 阅读笔记模板（Chicago 引文）
+│   └── template_humanities.md         # 历史/人文 Markdown 网页笔记模板
 ├── csl/
 │   └── academic-date-desc.csl         # 论文引用格式（按年份倒序、附可点击 DOI/URL）
 ├── filters/
@@ -170,7 +178,19 @@ javago101.github.io/
 `notes/index.qmd` 会自动递归扫描 `notes/` 下所有 `.qmd`、`.md` 和 `.ipynb` 文件，生成带**日期倒序、关键词筛选（覆盖日期/标题/课程主题/摘要）与右侧分类过滤**的笔记表格。
 
 ### 4.1 在已有课程目录添加笔记
-将新文件放入对应课程目录（如 `notes/math-115a/`、`notes/physics-1a/`、`notes/deep-learning/`）即可。推荐文件命名采用小写连字符风格，例如 `singular-value-decomposition.qmd` 或 `backpropagation.ipynb`。
+推荐使用仓库内置的 [`_templates/`](_templates/README.md) 学科默认模板，直接复制到目标课程目录（如 `notes/math-115a/`、`notes/physics-1a/`、`notes/deep-learning/`）即可开写，文件命名建议采用小写连字符风格：
+
+```bash
+# 数学（网页发布用 .qmd；纯 PDF 证明可用 template_math.tex）
+cp _templates/template_math.qmd notes/math-115a/lecture-08-diagonalization.qmd
+
+# 物理 / 化学（直接用 .ipynb，本地运行保存输出后提交）
+cp _templates/template_physics.ipynb notes/physics-1a/lecture-05-work-energy.ipynb
+cp _templates/template_chemistry.ipynb notes/chem-20a/lecture-01-bohr-model.ipynb
+
+# 历史与人文（网页发布用 .md；学术论文/脚注引文可用 template_humanities.tex）
+cp _templates/template_humanities.md notes/history/week-03-reading.md
+```
 
 #### 模板 A：Quarto 文档（`.qmd`）
 适合包含 LaTeX 公式、定理/证明折叠框（Callout）与静态代码示例的笔记：

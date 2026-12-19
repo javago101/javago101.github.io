@@ -1,0 +1,38 @@
+---
+title: "Math XXX — Lecture XX: Topic Title"
+date: "2027-01-10"
+description: "One-line summary of the main definitions, theorems, and examples (indexed by search/filter)."
+categories:
+  - Math XXX
+  - Subtopic
+---
+
+## 1. Core Definitions
+
+::: {.callout-note title="Definition (Definition Name)"}
+State the formal definition here. Be explicit about all quantifiers and underlying spaces, e.g., let $V$ be a finite-dimensional vector space over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$.
+:::
+
+**Intuition:** Write a 1–2 sentence plain-English intuition of what this definition means geometrically or algebraically.
+
+## 2. Main Theorems & Proofs
+
+::: {.callout-note title="Theorem (Theorem Name)"}
+If $V$ is a finite-dimensional inner product space and $T \in \mathcal{L}(V)$ satisfies $\dots$, then
+
+$$\langle Tv, w \rangle = \langle v, T^* w \rangle.$$
+:::
+
+::: {.callout-tip title="Proof" collapse="true"}
+Write the rigorous step-by-step proof here, explicitly noting where each hypothesis is used. $\blacksquare$
+:::
+
+## 3. Worked Example & Counterexample
+
+- **Concrete Example:** Work through one explicit example to verify the theorem in action.
+- **Counterexample (Why Hypotheses Matter):** Construct a minimal example showing the conclusion fails if a key hypothesis is dropped.
+
+## 4. Mistake Log & Proof Traps
+
+- **Common trap:** e.g., forgetting to check non-emptiness / $0 \in W$ when proving a subspace.
+- **Quantifier check:** Watch whether a constant depends on $x$, $n$, or $\varepsilon$.

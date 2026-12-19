@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Intuition / Remark}
+
+% Common math shortcuts
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nullsp}{\operatorname{null}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{Course Name — Lecture XX: Topic Title}
+\author{Aiden Wang}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Core Definitions}
+
+\begin{definition}[Definition Name]
+State the formal definition here. Be explicit about all quantifiers and underlying spaces (e.g., let $V$ be a finite-dimensional vector space over $\F$).
+\end{definition}
+
+\begin{remark}
+Write a 1--2 sentence plain-English intuition of what this definition captures geometrically or algebraically.
+\end{remark}
+
+\section{Main Theorems \& Proofs}
+
+\begin{theorem}[Theorem Name]
+If $V$ is a finite-dimensional vector space over $\F$ and $T \in \mathcal{L}(V)$ satisfies \dots, then \dots
+\end{theorem}
+
+\begin{proof}
+Write the rigorous step-by-step proof here. Explicitly note where each hypothesis is used.
+\end{proof}
+
+\begin{lemma}[Helper Lemma]
+Optional intermediate step used in the main proof.
+\end{lemma}
+
+\begin{proof}
+Proof of the lemma.
+\end{proof}
+
+\section{Worked Example \& Counterexample}
+
+\begin{example}[Concrete Application]
+Work through one concrete example (e.g., an explicit matrix, function space, or sequence) to anchor the abstract statement.
+\end{example}
+
+\begin{example}[Edge Case / Counterexample]
+Show what breaks if one key hypothesis of the theorem is dropped (e.g., infinite dimension, non-closed set, or $\F = \R$ vs.\ $\C$).
+\end{example}
+
+\section{Mistake Log \& Proof Traps}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Common trap:} e.g., forgetting to check the zero vector ($0 \in W$) when proving a subspace, or implicitly assuming finite dimensionality.
+    \item \textbf{Quantifier order:} Check $\forall \varepsilon > 0\,\exists \delta > 0$ vs.\ uniform dependence.
+\end{itemize}
+
+\end{document}
