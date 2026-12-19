@@ -1,0 +1,16 @@
+# =============================================================================
+# Selected Projects (YAML)
+# Add a new item below and push to main — papers.qmd updates automatically.
+# =============================================================================
+
+- title: "Minimal Transformer & Attention Lab"
+  date: "2026-03-01"
+  description: "From-scratch PyTorch and NumPy implementations of scaled dot-product attention, rotary positional embeddings (RoPE), and KV-caching with numerical gradient checks."
+  categories: [PyTorch, Deep Learning, Transformers]
+  path: https://github.com/javago101
+
+- title: "Spectral & Krylov Linear Solvers"
+  date: "2025-11-15"
+  description: "Comparative numerical benchmarks of Conjugate Gradient, Lanczos iteration, and randomized SVD for large sparse symmetric systems."
+  categories: [Numerical Linear Algebra, Python, Applied Math]
+  path: https://github.com/javago101

@@ -1,0 +1,58 @@
+---
+title: "The Spectral Theorem for Self-Adjoint Operators"
+date: "2026-02-18"
+description: "Inner product spaces, adjoints, orthogonal invariant subspaces, and diagonalization of Hermitian operators."
+categories:
+  - Math 115A
+  - Linear Algebra
+---
+
+## Inner Product Spaces and Adjoints
+
+Let $V$ be a finite-dimensional inner product space over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ equipped with inner product $\langle \cdot, \cdot \rangle$. For any linear operator $T \in \mathcal{L}(V)$, the **Riesz Representation Theorem** guarantees a unique adjoint operator $T^* \in \mathcal{L}(V)$ satisfying
+
+$$\langle Tv, w \rangle = \langle v, T^* w \rangle \quad \text{for all } v, w \in V.$$
+
+An operator $T$ is **self-adjoint** (or Hermitian) if $T = T^*$, and **normal** if $T T^* = T^* T$.
+
+## Key Properties of Self-Adjoint Operators
+
+1. **Real eigenvalues:** If $Tv = \lambda v$ with $v \neq 0$, then
+   $$\lambda \|v\|^2 = \langle Tv, v \rangle = \langle v, Tv \rangle = \bar{\lambda}\|v\|^2 \implies \lambda \in \mathbb{R}.$$
+2. **Orthogonal eigenspaces:** Eigenvectors corresponding to distinct eigenvalues $\lambda_1 \neq \lambda_2$ satisfy $\langle v_1, v_2 \rangle = 0$.
+3. **Invariant orthogonal complements:** If $W \subseteq V$ is $T$-invariant ($T(W) \subseteq W$), then $W^\perp$ is also $T$-invariant.
+
+## The Spectral Theorem
+
+::: {.callout-note title="Theorem (Real & Complex Spectral Theorem)"}
+Let $V$ be a finite-dimensional inner product space and let $T \in \mathcal{L}(V)$ be self-adjoint. Then there exists an orthonormal basis $\{e_1, \dots, e_n\}$ of $V$ consisting entirely of eigenvectors of $T$, with real eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{R}$. Equivalently,
+
+$$T = \sum_{i=1}^{n} \lambda_i \, P_{e_i}, \qquad P_{e_i}(v) = \langle v, e_i \rangle e_i.$$
+:::
+
+::: {.callout-tip title="Proof Sketch (by Induction on $\dim V$)" collapse="true"}
+The base case $\dim V = 1$ is immediate. Suppose the result holds for all inner product spaces of dimension $n - 1$.
+
+1. Every self-adjoint operator on a finite-dimensional inner product space admits at least one real eigenvalue $\lambda_1 \in \mathbb{R}$ with unit eigenvector $e_1$ ($\|e_1\| = 1$).
+2. Let $W = \operatorname{span}\{e_1\}$. Since $W$ is $T$-invariant and $T = T^*$, the orthogonal complement $W^\perp$ of dimension $n - 1$ is also $T$-invariant.
+3. The restriction $T|_{W^\perp} : W^\perp \to W^\perp$ remains self-adjoint, so by the induction hypothesis $W^\perp$ admits an orthonormal eigenbasis $\{e_2, \dots, e_n\}$.
+4. Combining with $e_1$ yields an orthonormal eigenbasis $\{e_1, e_2, \dots, e_n\}$ for $V$. $\blacksquare$
+:::
+
+## Matrix Form & Connection to Machine Learning
+
+In an orthonormal basis, a real symmetric matrix $A = A^\top \in \mathbb{R}^{n \times n}$ decomposes as
+
+$$A = Q \Lambda Q^\top, \qquad Q^\top Q = I_n, \quad \Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n).$$
+
+This directly underpins **Principal Component Analysis (PCA)**, **spectral clustering**, and **Hessian curvature analysis** of loss landscapes:
+
+```python
+import numpy as np
+
+# Symmetric covariance matrix
+A = np.array([[4.0, 1.5], [1.5, 2.0]])
+eigvals, Q = np.linalg.eigh(A)  # Guaranteed real eigenvalues & orthonormal Q
+reconstructed = Q @ np.diag(eigvals) @ Q.T
+assert np.allclose(A, reconstructed)
+```

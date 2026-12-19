@@ -1,0 +1,44 @@
+---
+title: "Aiden Wang"
+subtitle: "Applied Mathematics Undergraduate · UCLA"
+image: assets/profile.jpg
+page-layout: full
+about:
+  template: jolla
+  image-width: 11em
+  image-shape: round
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/javago101
+      target: _blank
+    - icon: envelope
+      text: Email
+      href: mailto:aiden@ucla.edu
+    - icon: file-earmark-pdf
+      text: Resume
+      href: assets/resume.pdf
+      target: _blank
+---
+
+::: {.bio-lead}
+I am an undergraduate student studying **Applied Mathematics** at the **University of California, Los Angeles (UCLA)**, focusing on the mathematical foundations of **Machine Learning** and **Artificial Intelligence**. I am particularly interested in how tools from optimization, linear algebra, and probability illuminate the behavior of modern deep learning systems.
+:::
+
+## Research Interests
+
+::: {.interest-list}
+- Machine Learning Theory
+- Optimization & Generalization
+- Deep Learning Architectures
+- Numerical Linear Algebra
+- Scientific Machine Learning
+:::
+
+## Education
+
+**University of California, Los Angeles (UCLA)**  
+B.S. in Applied Mathematics *(in progress)*
+
+- **Focus Areas:** Machine Learning, Convex & Non-Convex Optimization, Probability Theory, and Scientific Computing.
+- **Selected Coursework:** Linear Algebra (Math 115A), Classical Mechanics (Physics 1A), Analysis, and Deep Learning.

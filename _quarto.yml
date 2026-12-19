@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - assets/resume.pdf
+    - assets/profile.jpg
+    - assets/favicon.svg
+
+execute:
+  freeze: auto
+
+website:
+  title: "Aiden Wang"
+  favicon: assets/favicon.svg
+  site-url: https://javago101.github.io
+  description: "Personal academic website of Aiden Wang — Applied Mathematics undergraduate at UCLA focusing on Machine Learning and AI."
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    pinned: true
+    left:
+      - text: "Bio"
+        href: index.qmd
+      - text: "Papers"
+        href: papers.qmd
+      - text: "Lecture Notes"
+        href: notes/index.qmd
+      - text: "Resume"
+        href: assets/resume.pdf
+        target: _blank
+    right:
+      - icon: github
+        href: https://github.com/javago101
+        aria-label: GitHub
+        target: _blank
+      - icon: envelope
+        href: mailto:aiden@ucla.edu
+        aria-label: Email
+  page-footer:
+    left: "© 2026 Aiden Wang"
+    right: "Built with [Quarto](https://quarto.org)"
+    border: true
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    html-math-method: katex
+    link-external-newwindow: false
+    smooth-scroll: true
+    code-copy: true
+    code-overflow: wrap
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

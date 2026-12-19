@@ -1,0 +1,6 @@
+# Shared defaults inherited by every note inside notes/
+toc: true
+toc-depth: 3
+toc-location: right
+code-copy: true
+number-sections: false

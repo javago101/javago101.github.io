@@ -1,0 +1,16 @@
+# Quarto build artifacts (keep _freeze/ tracked so locally executed .qmd outputs work in CI)
+/_site/
+/.quarto/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python / Jupyter checkpoints
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+**/*.quarto_ipynb

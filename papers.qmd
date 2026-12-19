@@ -1,0 +1,32 @@
+---
+title: "Papers & Projects"
+subtitle: "Publications, preprints, and selected machine learning / applied math projects."
+bibliography: papers.bib
+csl: csl/academic-date-desc.csl
+nocite: "@*"
+citeproc: false
+filters:
+  - filters/highlight-author.lua
+listing:
+  id: projects-listing
+  contents: projects.yml
+  type: default
+  sort: "date desc"
+  categories: false
+  fields: [date, title, description, categories]
+  date-format: "MMM YYYY"
+---
+
+## Publications & Preprints
+
+*Entries below are generated automatically from [`papers.bib`](https://github.com/javago101/javago101.github.io/blob/main/papers.bib) and sorted newest-first.*
+
+::: {#refs}
+:::
+
+## Selected Projects
+
+*Projects below are maintained in [`projects.yml`](https://github.com/javago101/javago101.github.io/blob/main/projects.yml).*
+
+::: {#projects-listing}
+:::

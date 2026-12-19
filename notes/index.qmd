@@ -1,0 +1,26 @@
+---
+title: "Lecture Notes"
+subtitle: "Course notes, mathematical derivations, and Jupyter notebooks across applied math, physics, and machine learning."
+listing:
+  contents:
+    - "**/*.qmd"
+    - "**/*.md"
+    - "**/*.ipynb"
+    - "!index.qmd"
+  type: table
+  sort: "date desc"
+  filter-ui: true
+  sort-ui: true
+  categories: true
+  fields: [date, title, categories, description]
+  field-display-names:
+    date: "Date"
+    title: "Note"
+    categories: "Course / Topics"
+    description: "Summary"
+  date-format: "MMM D, YYYY"
+  table-hover: true
+page-layout: full
+---
+
+Use the search bar above or click a category on the right to filter notes by course or topic.
