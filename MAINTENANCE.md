@@ -285,6 +285,26 @@ execute:
 
 > **建议：** 日常做实验/画图优先使用 `.ipynb`（本地跑完直接 push）；写纯公式推导与示例代码优先使用 `.qmd`/`.md` 搭配静态代码块 ```` ```python ````（不带花括号 `{}`）。
 
+### 5.1 在 Google Colab / Kaggle 云端一键调用模板
+
+你可以直接在云端打开 `_templates/` 中的 Notebook 模板，无需本地配置 Python 环境：
+
+| 学科模板 | Google Colab 一键直开 | Kaggle / Raw 直链 |
+| :--- | :--- | :--- |
+| **Physics** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/javago101/javago101.github.io/blob/main/_templates/template_physics.ipynb) | [template_physics.ipynb (Raw)](https://raw.githubusercontent.com/javago101/javago101.github.io/main/_templates/template_physics.ipynb) |
+| **Chemistry** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/javago101/javago101.github.io/blob/main/_templates/template_chemistry.ipynb) | [template_chemistry.ipynb (Raw)](https://raw.githubusercontent.com/javago101/javago101.github.io/main/_templates/template_chemistry.ipynb) |
+
+**Google Colab 一键写完直接发布：**
+1. 点击上方 **Open In Colab** 按钮打开模板，修改第一格 YAML 元数据（`title`、`date`、`description`、`categories`）。
+2. 执行 **Runtime → Run all**，确保代码输出与图表全部渲染并保存在 Notebook 中。
+3. 点击 **File → Save a copy in GitHub**，仓库选择 `javago101/javago101.github.io`、分支选 `main`、路径改为 `notes/<course>/<note-name>.ipynb` 提交，GitHub Actions 约 30 秒自动发布上线。
+   > *兼容性说明：* 即使 Colab 将首格 YAML 保存为 Text（Markdown）单元格，Quarto 同样能正确解析为页面元数据，不会泄露到正文中。
+
+**Kaggle Notebooks 调用方式：**
+1. 新建 Notebook → **File → Import Notebook**，选择 GitHub 导入 `javago101/javago101.github.io` 中的模板，或通过 **Link / URL** 粘贴上方 Raw 直链。
+2. 推荐首次导入后保存为私密母版（如 `Template - Physics`），后续每次上课直接点 **Copy & Edit** 复用。
+3. 全部运行保存输出（**Save Version → Save & Run All**）后，下载 `.ipynb`（或通过 GitHub 关联导出）放到 `notes/<course>/` 推送至 `main` 即可。
+
 ---
 
 ## 6. 视觉样式、主题与筛选器自定义
