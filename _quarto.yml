@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "notes/"
+    - "!MAINTENANCE.md"
   resources:
     - assets/resume.pdf
     - assets/profile.jpg

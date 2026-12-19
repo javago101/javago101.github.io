@@ -2,6 +2,8 @@
 
 Minimalist personal academic website built with [Quarto](https://quarto.org) and automatically published to **GitHub Pages** (`https://javago101.github.io`) via GitHub Actions.
 
+> **详细中文维护手册：** 完整目录说明、各类模板、Jupyter 零依赖构建策略、自定义域名与故障排查请查看 [**`MAINTENANCE.md`**](MAINTENANCE.md)。
+
 ## Quick Maintenance Guide (Zero HTML/CSS Required)
 
 Every push to `main` automatically rebuilds and publishes the site to the `gh-pages` branch within 1–2 minutes.
