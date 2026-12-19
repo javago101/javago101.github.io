@@ -9,7 +9,7 @@ listing:
     - "!index.qmd"
   type: table
   sort: "date desc"
-  filter-ui: true
+  filter-ui: [date, title, categories, description]
   sort-ui: true
   categories: true
   fields: [date, title, categories, description]

@@ -12,6 +12,8 @@ listing:
   contents: projects.yml
   type: default
   sort: "date desc"
+  filter-ui: [date, title, categories, description]
+  sort-ui: [date, title]
   categories: false
   fields: [date, title, description, categories]
   date-format: "MMM YYYY"
@@ -21,8 +23,35 @@ listing:
 
 *Entries below are generated automatically from [`papers.bib`](https://github.com/javago101/javago101.github.io/blob/main/papers.bib) and sorted newest-first.*
 
+```{=html}
+<div class="listing-actions-group mb-3">
+  <div class="input-group input-group-sm quarto-listing-filter" style="max-width: 320px;">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input id="papers-filter" type="text" class="form-control" placeholder="Filter papers" aria-label="Filter publications">
+  </div>
+</div>
+```
+
 ::: {#refs}
 :::
+
+```{=html}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.getElementById("papers-filter");
+  const refs = document.getElementById("refs");
+  if (!input || !refs) return;
+  const entries = Array.from(refs.querySelectorAll(".csl-entry"));
+  input.addEventListener("input", function () {
+    const query = input.value.trim().toLowerCase();
+    entries.forEach(function (entry) {
+      const text = (entry.textContent || "").toLowerCase();
+      entry.style.display = !query || text.includes(query) ? "" : "none";
+    });
+  });
+});
+</script>
+```
 
 ## Selected Projects
 
