@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2284 >>
+stream
+0.15 0.45 0.68 RG
+0.8 w
+BT 0.15 0.45 0.68 rg /F2 20 Tf 72 735 Td (Aiden Wang) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10.5 Tf 72 715 Td (Applied Mathematics, B.S. \(Machine Learning & AI\)  |  University of California, Los Angeles \(UCLA\)) Tj ET
+BT 0.12 0.16 0.23 rg /F1 9.5 Tf 72 699 Td (Email: aiden@ucla.edu   |   GitHub: github.com/javago101   |   Web: javago101.github.io) Tj ET
+72 686 m 540 686 l S
+BT 0.12 0.16 0.23 rg /F2 11.5 Tf 72 660 Td (PLACEHOLDER RESUME / CV) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 642 Td (Replace assets/resume.pdf in the repository with your actual resume PDF and run git push.) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 627 Td (The navbar link and Bio quick-link automatically serve the updated file with zero broken links.) Tj ET
+BT 0.15 0.45 0.68 rg /F2 12 Tf 72 590 Td (EDUCATION) Tj ET
+72 583 m 540 583 l S
+BT 0.12 0.16 0.23 rg /F2 10.5 Tf 72 566 Td (University of California, Los Angeles \(UCLA\)) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 550 Td (B.S. in Applied Mathematics  \(Focus: Machine Learning, Optimization, and Statistical Learning\)) Tj ET
+BT 0.12 0.16 0.23 rg /F1 9.5 Tf 72 534 Td (Relevant Coursework: Linear Algebra \(Math 115A\), Real Analysis, Probability, Optimization, Deep Learning) Tj ET
+BT 0.15 0.45 0.68 rg /F2 12 Tf 72 496 Td (RESEARCH INTERESTS) Tj ET
+72 489 m 540 489 l S
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 472 Td (- Optimization and generalization theory for deep neural networks) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 456 Td (- Scientific machine learning, numerical linear algebra, and differential equations) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 440 Td (- Efficient sequence modeling and attention architectures) Tj ET
+BT 0.15 0.45 0.68 rg /F2 12 Tf 72 402 Td (SELECTED PROJECTS) Tj ET
+72 395 m 540 395 l S
+BT 0.12 0.16 0.23 rg /F2 10.5 Tf 72 378 Td (Minimal Transformer & Attention Lab  \(PyTorch / NumPy\)) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 362 Td (- From-scratch implementation of scaled dot-product attention, RoPE, and KV-caching with numerical checks.) Tj ET
+BT 0.12 0.16 0.23 rg /F2 10.5 Tf 72 338 Td (Spectral Methods for Structured Linear Systems  \(Python / SciPy\)) Tj ET
+BT 0.12 0.16 0.23 rg /F1 10 Tf 72 322 Td (- Comparative benchmarks of Lanczos, conjugate gradient, and randomized SVD solvers.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2732
+%%EOF

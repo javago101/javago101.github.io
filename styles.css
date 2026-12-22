@@ -1,0 +1,391 @@
+/* ==========================================================================
+   Minimalist Academic Theme (al-folio / Jon Barron inspired)
+   Layered cleanly over Quarto cosmo (light) and darkly (dark)
+   ========================================================================== */
+
+:root {
+  --academic-accent: #2774AE;        /* UCLA Blue */
+  --academic-accent-hover: #1B5583;
+  --academic-bg-subtle: #F8FAFC;
+  --academic-border: #E5E7EB;
+  --academic-muted: #64748B;
+  --academic-text: #1E293B;
+  --academic-heading: #0F172A;
+  --academic-code-bg: #F1F5F9;
+  --academic-tag-bg: #EFF6FF;
+  --academic-tag-text: #1D4ED8;
+  --bs-body-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bs-font-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body.quarto-dark {
+  --academic-accent: #6CB4EE;        /* Lighter UCLA Blue for dark contrast */
+  --academic-accent-hover: #93CCF5;
+  --academic-bg-subtle: #1E242B;
+  --academic-border: #2E3640;
+  --academic-muted: #94A3B8;
+  --academic-text: #E2E8F0;
+  --academic-heading: #F8FAFC;
+  --academic-code-bg: #1B2028;
+  --academic-tag-bg: rgba(108, 180, 238, 0.14);
+  --academic-tag-text: #93CCF5;
+}
+
+/* Base typography & reading comfort */
+body {
+  font-family: var(--bs-body-font-family);
+  font-size: 1rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.quarto-light {
+  color: var(--academic-text);
+  background-color: #FFFFFF;
+}
+
+body.quarto-dark {
+  color: var(--academic-text);
+  background-color: #161A20;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--academic-heading);
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--academic-border);
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+a {
+  color: var(--academic-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--academic-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Minimalist academic navbar (overrides Cosmo's heavy default navbar) */
+.navbar {
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  box-shadow: none;
+}
+
+body.quarto-light .navbar {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--academic-border);
+}
+
+body.quarto-light .navbar .navbar-brand,
+body.quarto-light .navbar .nav-link,
+body.quarto-light .navbar .quarto-navbar-tools .quarto-navigation-tool,
+body.quarto-light .navbar #quarto-search .aa-DetachedSearchButton {
+  color: var(--academic-heading) !important;
+}
+
+body.quarto-light .navbar .nav-link:hover,
+body.quarto-light .navbar .nav-link.active {
+  color: var(--academic-accent) !important;
+}
+
+body.quarto-dark .navbar {
+  background-color: rgba(24, 28, 34, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--academic-border);
+}
+
+body.quarto-dark .navbar .navbar-brand,
+body.quarto-dark .navbar .nav-link,
+body.quarto-dark .navbar .quarto-navbar-tools .quarto-navigation-tool {
+  color: var(--academic-heading) !important;
+}
+
+body.quarto-dark .navbar .nav-link:hover,
+body.quarto-dark .navbar .nav-link.active {
+  color: var(--academic-accent) !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+}
+
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+
+/* Clean mobile toggler visibility on light navbar */
+body.quarto-light .navbar-toggler {
+  border-color: var(--academic-border);
+}
+
+body.quarto-light .navbar-toggler-icon {
+  filter: invert(0.8);
+}
+
+/* ==========================================================================
+   Bio Page (Quarto jolla centered layout + readable prose below)
+   ========================================================================== */
+div.quarto-about-jolla {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 1.25rem;
+}
+
+div.quarto-about-jolla .about-image {
+  border-radius: 50% !important;
+  object-fit: cover;
+  border: 3px solid var(--academic-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  margin-bottom: 1rem;
+}
+
+body.quarto-dark div.quarto-about-jolla .about-image {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+div.quarto-about-jolla .about-entity h1.title {
+  font-size: 2.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+div.quarto-about-jolla .about-entity .subtitle {
+  color: var(--academic-muted);
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+div.quarto-about-jolla .about-links {
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+div.quarto-about-jolla .about-link {
+  border: 1px solid var(--academic-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--academic-text);
+  transition: all 0.15s ease;
+}
+
+div.quarto-about-jolla .about-link:hover {
+  border-color: var(--academic-accent);
+  color: var(--academic-accent);
+  background-color: var(--academic-bg-subtle);
+  text-decoration: none;
+}
+
+/* Left-align the body prose beneath the centered jolla hero for natural reading */
+div.quarto-about-jolla main.content {
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+.bio-lead {
+  font-size: 1.05rem;
+  line-height: 1.78;
+}
+
+.interest-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 0;
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+.interest-list li {
+  background-color: var(--academic-tag-bg);
+  color: var(--academic-tag-text);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.cell-output-display img {
+  border-radius: 8px;
+  border: 1px solid var(--academic-border);
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Papers & Projects Page
+   ========================================================================== */
+#refs .csl-entry {
+  margin-bottom: 1.15rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--academic-accent);
+  background-color: var(--academic-bg-subtle);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.65;
+}
+
+#refs .csl-entry p {
+  margin-bottom: 0;
+}
+
+/* Projects listing cards */
+#listing-projects-listing .quarto-post {
+  border-bottom: 1px solid var(--academic-border);
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+#listing-projects-listing .quarto-post .listing-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+#listing-projects-listing .listing-description {
+  font-size: 0.95rem;
+  color: var(--academic-muted);
+}
+
+/* ==========================================================================
+   Lecture Notes Listing & Note Pages
+   ========================================================================== */
+.quarto-listing-table {
+  font-size: 0.95rem;
+}
+
+.quarto-listing-table th {
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--academic-muted);
+  border-bottom: 2px solid var(--academic-border);
+}
+
+.quarto-listing-table td {
+  vertical-align: middle;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--academic-border);
+}
+
+.listing-date {
+  white-space: nowrap;
+  color: var(--academic-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.listing-title {
+  font-weight: 600;
+}
+
+.quarto-listing-category-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--academic-muted);
+}
+
+.quarto-category {
+  font-size: 0.78rem !important;
+  font-weight: 500;
+  border-radius: 999px !important;
+  padding: 0.15rem 0.55rem !important;
+}
+
+/* Code blocks & inline code */
+code {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.875em;
+}
+
+pre.sourceCode,
+div.sourceCode {
+  border-radius: 8px;
+  border: 1px solid var(--academic-border);
+}
+
+.cell-output-stdout pre {
+  background-color: var(--academic-code-bg);
+  border: 1px solid var(--academic-border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+}
+
+/* KaTeX display math overflow handling on mobile */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+/* Math callouts (Theorem, Lemma, Definition, Proof) */
+.callout {
+  border-radius: 6px;
+}
+
+/* Table of Contents */
+#TOC {
+  font-size: 0.88rem;
+}
+
+#TOC .nav-link.active {
+  color: var(--academic-accent);
+  border-left-color: var(--academic-accent);
+  font-weight: 600;
+}
+
+/* Footer */
+.nav-footer {
+  font-size: 0.85rem;
+  color: var(--academic-muted);
+  margin-top: 3rem;
+}
+
+/* Responsive polish */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  div.quarto-about-jolla .about-entity h1.title {
+    font-size: 1.8rem;
+  }
+
+  .quarto-listing-table th:last-child,
+  .quarto-listing-table td:last-child {
+    display: none;
+  }
+}

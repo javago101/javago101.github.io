@@ -1,0 +1,14 @@
+[
+  {
+    "listing": "/papers.html",
+    "items": []
+  },
+  {
+    "listing": "/notes/index.html",
+    "items": [
+      "/notes/deep-learning/attention-from-scratch.html",
+      "/notes/math-115a/spectral-theorem.html",
+      "/notes/physics-1a/lagrangian-mechanics.html"
+    ]
+  }
+]

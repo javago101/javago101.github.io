@@ -1,0 +1,149 @@
+[
+  {
+    "objectID": "notes/deep-learning/attention-from-scratch.html",
+    "href": "notes/deep-learning/attention-from-scratch.html",
+    "title": "Scaled Dot-Product Attention from Scratch",
+    "section": "",
+    "text": "Given query, key, and value matrices Q, K \\in \\mathbb{R}^{n \\times d_k} and V \\in \\mathbb{R}^{n \\times d_v}, scaled dot-product attention computes:\n\\operatorname{Attention}(Q, K, V) = \\operatorname{softmax}\\!\\left(\\frac{Q K^\\top}{\\sqrt{d_k}} + M\\right) V\nwhere M \\in \\{0, -\\infty\\}^{n \\times n} is an optional causal mask (M_{ij} = -\\infty for j &gt; i) preventing token i from attending to future tokens.\n\n\nSuppose the coordinates of q, k \\in \\mathbb{R}^{d_k} are i.i.d. with mean 0 and variance 1. Then\n\\mathbb{E}[q^\\top k] = 0, \\qquad \\operatorname{Var}(q^\\top k) = \\sum_{r=1}^{d_k} \\operatorname{Var}(q_r k_r) = d_k.\nWithout dividing by \\sqrt{d_k}, large d_k pushes dot products into the saturated tails of \\operatorname{softmax}, causing vanishing gradients. Scaling restores unit variance: \\operatorname{Var}\\!\\left(q^\\top k / \\sqrt{d_k}\\right) = 1."
+  },
+  {
+    "objectID": "notes/deep-learning/attention-from-scratch.html#mathematical-formulation",
+    "href": "notes/deep-learning/attention-from-scratch.html#mathematical-formulation",
+    "title": "Scaled Dot-Product Attention from Scratch",
+    "section": "",
+    "text": "Given query, key, and value matrices Q, K \\in \\mathbb{R}^{n \\times d_k} and V \\in \\mathbb{R}^{n \\times d_v}, scaled dot-product attention computes:\n\\operatorname{Attention}(Q, K, V) = \\operatorname{softmax}\\!\\left(\\frac{Q K^\\top}{\\sqrt{d_k}} + M\\right) V\nwhere M \\in \\{0, -\\infty\\}^{n \\times n} is an optional causal mask (M_{ij} = -\\infty for j &gt; i) preventing token i from attending to future tokens.\n\n\nSuppose the coordinates of q, k \\in \\mathbb{R}^{d_k} are i.i.d. with mean 0 and variance 1. Then\n\\mathbb{E}[q^\\top k] = 0, \\qquad \\operatorname{Var}(q^\\top k) = \\sum_{r=1}^{d_k} \\operatorname{Var}(q_r k_r) = d_k.\nWithout dividing by \\sqrt{d_k}, large d_k pushes dot products into the saturated tails of \\operatorname{softmax}, causing vanishing gradients. Scaling restores unit variance: \\operatorname{Var}\\!\\left(q^\\top k / \\sqrt{d_k}\\right) = 1."
+  },
+  {
+    "objectID": "notes/deep-learning/attention-from-scratch.html#minimal-implementation-pre-executed-output",
+    "href": "notes/deep-learning/attention-from-scratch.html#minimal-implementation-pre-executed-output",
+    "title": "Scaled Dot-Product Attention from Scratch",
+    "section": "Minimal Implementation & Pre-Executed Output",
+    "text": "Minimal Implementation & Pre-Executed Output\nBecause this notebook is saved with its outputs embedded and _quarto.yml sets execute: freeze: auto, GitHub Actions renders both the code and its outputs directly without installing Python or PyTorch.\n\nimport math\n\ntokens = [\"[BOS]\", \"Applied\", \"math\", \"powers\", \"AI\"]\nQ = [\n    [0.9, 0.1, 0.2, 0.0],\n    [0.2, 0.9, 0.4, 0.1],\n    [0.1, 0.8, 0.7, 0.2],\n    [0.2, 0.3, 0.9, 0.6],\n    [0.1, 0.4, 0.5, 0.95],\n]\nK = [\n    [0.85, 0.15, 0.10, 0.05],\n    [0.10, 0.95, 0.35, 0.10],\n    [0.10, 0.75, 0.80, 0.20],\n    [0.15, 0.25, 0.90, 0.55],\n    [0.05, 0.35, 0.45, 0.95],\n]\n\ndef causal_attention_weights(Q, K):\n    scale = math.sqrt(len(Q[0]))\n    weights = []\n    for i, q in enumerate(Q):\n        scores = [\n            -1e9 if j &gt; i else sum(a * b for a, b in zip(q, k)) / scale\n            for j, k in enumerate(K)\n        ]\n        m = max(scores)\n        exps = [math.exp(s - m) for s in scores]\n        total = sum(exps)\n        weights.append([e / total for e in exps])\n    return weights\n\nW = causal_attention_weights(Q, K)\nprint(\"Causal Attention Weight Matrix (rows = queries, cols = keys):\")\nprint(\"          \" + \"\".join(f\"{t:&gt;9}\" for t in tokens))\nfor tok, row in zip(tokens, W):\n    print(f\"{tok:&gt;9} \" + \"\".join(f\"{v:9.3f}\" for v in row))\n\nentropies = [-sum(p * math.log(p + 1e-12) for p in row if p &gt; 1e-9) for row in W]\nprint(\"\\nRow Shannon entropies (nats):\", \", \".join(f\"{e:.3f}\" for e in entropies))\n\nCausal Attention Weight Matrix (rows = queries, cols = keys):\n              [BOS]  Applied     math   powers       AI\n    [BOS]     1.000    0.000    0.000    0.000    0.000\n  Applied     0.416    0.584    0.000    0.000    0.000\n     math     0.247    0.360    0.393    0.000    0.000\n   powers     0.192    0.228    0.279    0.302    0.000\n       AI     0.147    0.181    0.204    0.224    0.245\n\nRow Shannon entropies (nats): -0.000, 0.679, 1.080, 1.371, 1.594"
+  },
+  {
+    "objectID": "notes/deep-learning/attention-from-scratch.html#visualizing-the-attention-weights",
+    "href": "notes/deep-learning/attention-from-scratch.html#visualizing-the-attention-weights",
+    "title": "Scaled Dot-Product Attention from Scratch",
+    "section": "Visualizing the Attention Weights",
+    "text": "Visualizing the Attention Weights\n\n# Plot causal attention heatmap (saved inline in notebook outputs)\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5.6, 4.0))\nim = ax.imshow(np.tril(np.array(W)), cmap=\"Blues\", vmin=0, vmax=1)\nax.set_xticks(range(len(tokens)), tokens)\nax.set_yticks(range(len(tokens)), tokens)\nax.set_title(\"Causal Self-Attention Weights\")\nfig.colorbar(im, ax=ax)\nplt.tight_layout()\nplt.show()"
+  },
+  {
+    "objectID": "papers.html",
+    "href": "papers.html",
+    "title": "Papers & Projects",
+    "section": "",
+    "text": "Entries below are generated automatically from papers.bib and sorted newest-first.\n\n  \n    \n    \n  \n\n\n\nSample preprint: Spectral conditioning and stability in multi-head self-attention. Aiden Wang and Alex Rivera. Working Manuscript (Sample Entry — replace in papers.bib), 2026. https://github.com/javago101.\n\n\nSample workshop paper: Implicit bias of adaptive gradient methods on low-rank matrix sensing. Maya Chen, Aiden Wang, and Jordan Lee. In UCLA applied mathematics undergraduate research symposium (sample entry), pp. 1–8, 2025. https://github.com/javago101."
+  },
+  {
+    "objectID": "papers.html#publications-preprints",
+    "href": "papers.html#publications-preprints",
+    "title": "Papers & Projects",
+    "section": "",
+    "text": "Entries below are generated automatically from papers.bib and sorted newest-first.\n\n  \n    \n    \n  \n\n\n\nSample preprint: Spectral conditioning and stability in multi-head self-attention. Aiden Wang and Alex Rivera. Working Manuscript (Sample Entry — replace in papers.bib), 2026. https://github.com/javago101.\n\n\nSample workshop paper: Implicit bias of adaptive gradient methods on low-rank matrix sensing. Maya Chen, Aiden Wang, and Jordan Lee. In UCLA applied mathematics undergraduate research symposium (sample entry), pp. 1–8, 2025. https://github.com/javago101."
+  },
+  {
+    "objectID": "papers.html#selected-projects",
+    "href": "papers.html#selected-projects",
+    "title": "Papers & Projects",
+    "section": "Selected Projects",
+    "text": "Selected Projects\nProjects below are maintained in projects.yml.\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nMinimal Transformer & Attention Lab\n\n\n\nPyTorch\n\nDeep Learning\n\nTransformers\n\n\n\n\nFrom-scratch PyTorch and NumPy implementations of scaled dot-product attention, rotary positional embeddings (RoPE), and KV-caching with numerical gradient checks.\n\n\n\n\n\n\nMar 2026\n\n\n\n\n\n\n\nSpectral & Krylov Linear Solvers\n\n\n\nNumerical Linear Algebra\n\nPython\n\nApplied Math\n\n\n\n\nComparative numerical benchmarks of Conjugate Gradient, Lanczos iteration, and randomized SVD for large sparse symmetric systems.\n\n\n\n\n\n\nNov 2025\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "notes/index.html",
+    "href": "notes/index.html",
+    "title": "Lecture Notes",
+    "section": "",
+    "text": "Use the search bar above or click a category on the right to filter notes by course or topic.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Note\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nDate\n\n\n\nNote\n\n\n\nCourse / Topics\n\n\n\nSummary\n\n\n\n\n\n\n\n\nMar 4, 2026\n\n\nScaled Dot-Product Attention from Scratch\n\n\nDeep Learning, Transformers\n\n\nMathematical motivation for 1/sqrt(d_k) scaling, causal masking, and a minimal pre-executed Python walkthrough.\n\n\n\n\n\n\nFeb 18, 2026\n\n\nThe Spectral Theorem for Self-Adjoint Operators\n\n\nMath 115A, Linear Algebra\n\n\nInner product spaces, adjoints, orthogonal invariant subspaces, and diagonalization of Hermitian operators.\n\n\n\n\n\n\nJan 29, 2026\n\n\nEuler–Lagrange Equations & Conservation Laws\n\n\nPhysics 1A\n\n\nPrinciple of stationary action, generalized coordinates, and Noether’s symmetry-conservation correspondence.\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Aiden Wang",
+    "section": "",
+    "text": "I am an undergraduate student studying Applied Mathematics at the University of California, Los Angeles (UCLA), focusing on the mathematical foundations of Machine Learning and Artificial Intelligence. I am particularly interested in how tools from optimization, linear algebra, and probability illuminate the behavior of modern deep learning systems."
+  },
+  {
+    "objectID": "index.html#research-interests",
+    "href": "index.html#research-interests",
+    "title": "Aiden Wang",
+    "section": "Research Interests",
+    "text": "Research Interests\n\n\nMachine Learning Theory\nOptimization & Generalization\nDeep Learning Architectures\nNumerical Linear Algebra\nScientific Machine Learning"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Aiden Wang",
+    "section": "Education",
+    "text": "Education\nUniversity of California, Los Angeles (UCLA)\nB.S. in Applied Mathematics (in progress)\n\nFocus Areas: Machine Learning, Convex & Non-Convex Optimization, Probability Theory, and Scientific Computing.\nSelected Coursework: Linear Algebra (Math 115A), Mathematical Statistics (Math 170S), Classical Mechanics (Physics 1A), Chemical Structure (Chem 20A)."
+  },
+  {
+    "objectID": "index.html#currently-winter-2027",
+    "href": "index.html#currently-winter-2027",
+    "title": "Aiden Wang",
+    "section": "Currently (Winter 2027)",
+    "text": "Currently (Winter 2027)\n\nFoundations: Deepening proof-based Linear Algebra (Math 115A) and Mathematical Statistics (Math 170S) alongside Physics 1A & Chem 20A.\nML & Research Focus: Connecting linear-algebraic structure (SVD, low-rank adaptation) and statistical inference (MLE, calibration) to reproducible minimal ML experiments.\nOutputs: Publishing distilled intuition briefs, executable notebooks, and 1-page paper memos under Lecture Notes."
+  },
+  {
+    "objectID": "notes/math-115a/spectral-theorem.html",
+    "href": "notes/math-115a/spectral-theorem.html",
+    "title": "The Spectral Theorem for Self-Adjoint Operators",
+    "section": "",
+    "text": "Let V be a finite-dimensional inner product space over \\mathbb{F} \\in \\{\\mathbb{R}, \\mathbb{C}\\} equipped with inner product \\langle \\cdot, \\cdot \\rangle. For any linear operator T \\in \\mathcal{L}(V), the Riesz Representation Theorem guarantees a unique adjoint operator T^* \\in \\mathcal{L}(V) satisfying\n\\langle Tv, w \\rangle = \\langle v, T^* w \\rangle \\quad \\text{for all } v, w \\in V.\nAn operator T is self-adjoint (or Hermitian) if T = T^*, and normal if T T^* = T^* T."
+  },
+  {
+    "objectID": "notes/math-115a/spectral-theorem.html#inner-product-spaces-and-adjoints",
+    "href": "notes/math-115a/spectral-theorem.html#inner-product-spaces-and-adjoints",
+    "title": "The Spectral Theorem for Self-Adjoint Operators",
+    "section": "",
+    "text": "Let V be a finite-dimensional inner product space over \\mathbb{F} \\in \\{\\mathbb{R}, \\mathbb{C}\\} equipped with inner product \\langle \\cdot, \\cdot \\rangle. For any linear operator T \\in \\mathcal{L}(V), the Riesz Representation Theorem guarantees a unique adjoint operator T^* \\in \\mathcal{L}(V) satisfying\n\\langle Tv, w \\rangle = \\langle v, T^* w \\rangle \\quad \\text{for all } v, w \\in V.\nAn operator T is self-adjoint (or Hermitian) if T = T^*, and normal if T T^* = T^* T."
+  },
+  {
+    "objectID": "notes/math-115a/spectral-theorem.html#key-properties-of-self-adjoint-operators",
+    "href": "notes/math-115a/spectral-theorem.html#key-properties-of-self-adjoint-operators",
+    "title": "The Spectral Theorem for Self-Adjoint Operators",
+    "section": "Key Properties of Self-Adjoint Operators",
+    "text": "Key Properties of Self-Adjoint Operators\n\nReal eigenvalues: If Tv = \\lambda v with v \\neq 0, then \\lambda \\|v\\|^2 = \\langle Tv, v \\rangle = \\langle v, Tv \\rangle = \\bar{\\lambda}\\|v\\|^2 \\implies \\lambda \\in \\mathbb{R}.\nOrthogonal eigenspaces: Eigenvectors corresponding to distinct eigenvalues \\lambda_1 \\neq \\lambda_2 satisfy \\langle v_1, v_2 \\rangle = 0.\nInvariant orthogonal complements: If W \\subseteq V is T-invariant (T(W) \\subseteq W), then W^\\perp is also T-invariant."
+  },
+  {
+    "objectID": "notes/math-115a/spectral-theorem.html#the-spectral-theorem",
+    "href": "notes/math-115a/spectral-theorem.html#the-spectral-theorem",
+    "title": "The Spectral Theorem for Self-Adjoint Operators",
+    "section": "The Spectral Theorem",
+    "text": "The Spectral Theorem\n\n\n\n\n\n\nNoteTheorem (Real & Complex Spectral Theorem)\n\n\n\nLet V be a finite-dimensional inner product space and let T \\in \\mathcal{L}(V) be self-adjoint. Then there exists an orthonormal basis \\{e_1, \\dots, e_n\\} of V consisting entirely of eigenvectors of T, with real eigenvalues \\lambda_1, \\dots, \\lambda_n \\in \\mathbb{R}. Equivalently,\nT = \\sum_{i=1}^{n} \\lambda_i \\, P_{e_i}, \\qquad P_{e_i}(v) = \\langle v, e_i \\rangle e_i.\n\n\n\n\n\n\n\n\nTipProof Sketch (by Induction on \\dim V)\n\n\n\n\n\nThe base case \\dim V = 1 is immediate. Suppose the result holds for all inner product spaces of dimension n - 1.\n\nEvery self-adjoint operator on a finite-dimensional inner product space admits at least one real eigenvalue \\lambda_1 \\in \\mathbb{R} with unit eigenvector e_1 (\\|e_1\\| = 1).\nLet W = \\operatorname{span}\\{e_1\\}. Since W is T-invariant and T = T^*, the orthogonal complement W^\\perp of dimension n - 1 is also T-invariant.\nThe restriction T|_{W^\\perp} : W^\\perp \\to W^\\perp remains self-adjoint, so by the induction hypothesis W^\\perp admits an orthonormal eigenbasis \\{e_2, \\dots, e_n\\}.\nCombining with e_1 yields an orthonormal eigenbasis \\{e_1, e_2, \\dots, e_n\\} for V. \\blacksquare"
+  },
+  {
+    "objectID": "notes/math-115a/spectral-theorem.html#matrix-form-connection-to-machine-learning",
+    "href": "notes/math-115a/spectral-theorem.html#matrix-form-connection-to-machine-learning",
+    "title": "The Spectral Theorem for Self-Adjoint Operators",
+    "section": "Matrix Form & Connection to Machine Learning",
+    "text": "Matrix Form & Connection to Machine Learning\nIn an orthonormal basis, a real symmetric matrix A = A^\\top \\in \\mathbb{R}^{n \\times n} decomposes as\nA = Q \\Lambda Q^\\top, \\qquad Q^\\top Q = I_n, \\quad \\Lambda = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n).\nThis directly underpins Principal Component Analysis (PCA), spectral clustering, and Hessian curvature analysis of loss landscapes:\nimport numpy as np\n\n# Symmetric covariance matrix\nA = np.array([[4.0, 1.5], [1.5, 2.0]])\neigvals, Q = np.linalg.eigh(A)  # Guaranteed real eigenvalues & orthonormal Q\nreconstructed = Q @ np.diag(eigvals) @ Q.T\nassert np.allclose(A, reconstructed)"
+  },
+  {
+    "objectID": "notes/physics-1a/lagrangian-mechanics.html",
+    "href": "notes/physics-1a/lagrangian-mechanics.html",
+    "title": "Euler–Lagrange Equations & Conservation Laws",
+    "section": "",
+    "text": "This sample note is a plain .md file that omits categories in its frontmatter — it automatically inherits Physics 1A from notes/physics-1a/_metadata.yml."
+  },
+  {
+    "objectID": "notes/physics-1a/lagrangian-mechanics.html#principle-of-stationary-action",
+    "href": "notes/physics-1a/lagrangian-mechanics.html#principle-of-stationary-action",
+    "title": "Euler–Lagrange Equations & Conservation Laws",
+    "section": "Principle of Stationary Action",
+    "text": "Principle of Stationary Action\nConsider a mechanical system described by generalized coordinates q(t) = (q_1(t), \\dots, q_n(t)) with kinetic energy T(q, \\dot{q}) and potential energy V(q). The Lagrangian is defined as\n\\mathcal{L}(q, \\dot{q}, t) = T(q, \\dot{q}) - V(q),\nand the action functional over [t_1, t_2] is\nS[q] = \\int_{t_1}^{t_2} \\mathcal{L}\\big(q(t), \\dot{q}(t), t\\big)\\,dt.\nRequiring the first variation \\delta S = 0 for all smooth perturbations \\eta(t) vanishing at the endpoints (\\eta(t_1) = \\eta(t_2) = 0) yields the Euler–Lagrange equations:\n\\frac{d}{dt}\\left(\\frac{\\partial \\mathcal{L}}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial \\mathcal{L}}{\\partial q_i} = 0, \\qquad i = 1, \\dots, n."
+  },
+  {
+    "objectID": "notes/physics-1a/lagrangian-mechanics.html#worked-example-simple-pendulum",
+    "href": "notes/physics-1a/lagrangian-mechanics.html#worked-example-simple-pendulum",
+    "title": "Euler–Lagrange Equations & Conservation Laws",
+    "section": "Worked Example: Simple Pendulum",
+    "text": "Worked Example: Simple Pendulum\nFor a bob of mass m on a massless rigid rod of length \\ell parametrized by angle \\theta(t):\nT = \\frac{1}{2} m \\ell^2 \\dot{\\theta}^2, \\qquad V = -m g \\ell \\cos\\theta.\nComputing derivatives of \\mathcal{L} = \\frac{1}{2} m \\ell^2 \\dot{\\theta}^2 + m g \\ell \\cos\\theta:\n\\frac{\\partial \\mathcal{L}}{\\partial \\dot{\\theta}} = m \\ell^2 \\dot{\\theta}, \\qquad \\frac{\\partial \\mathcal{L}}{\\partial \\theta} = -m g \\ell \\sin\\theta.\nSubstituting into the Euler–Lagrange equation immediately recovers the nonlinear pendulum equation:\n\\ddot{\\theta} + \\frac{g}{\\ell}\\sin\\theta = 0."
+  },
+  {
+    "objectID": "notes/physics-1a/lagrangian-mechanics.html#cyclic-coordinates-conservation",
+    "href": "notes/physics-1a/lagrangian-mechanics.html#cyclic-coordinates-conservation",
+    "title": "Euler–Lagrange Equations & Conservation Laws",
+    "section": "Cyclic Coordinates & Conservation",
+    "text": "Cyclic Coordinates & Conservation\nIf a coordinate q_k does not appear explicitly in \\mathcal{L} (\\frac{\\partial \\mathcal{L}}{\\partial q_k} = 0), it is called cyclic (ignorable), and its conjugate generalized momentum\np_k = \\frac{\\partial \\mathcal{L}}{\\partial \\dot{q}_k}\nis conserved in time (\\dot{p}_k = 0). More generally, Noether’s Theorem pairs every continuous differentiable symmetry of the action with a conserved quantity:\n\n\n\n\n\n\n\nSymmetry\nConserved Quantity\n\n\n\n\nTime translation (t \\mapsto t + \\varepsilon)\nTotal energy E\n\n\nSpatial translation (\\mathbf{r} \\mapsto \\mathbf{r} + \\boldsymbol{\\varepsilon})\nLinear momentum \\mathbf{p}\n\n\nSpatial rotation\nAngular momentum \\mathbf{L}"
+  }
+]
