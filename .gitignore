@@ -13,4 +13,8 @@ Thumbs.db
 __pycache__/
 *.pyc
 
+# Local private study logs / exam reflections (never pushed to public repo)
+_study/private-*
+
+
 **/*.quarto_ipynb

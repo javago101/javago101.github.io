@@ -10,6 +10,7 @@ This folder holds reusable starter templates tailored to different academic disc
 | **Physics** | [`template_physics.ipynb`](template_physics.ipynb) | *(renders natively)* | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/javago101/javago101.github.io/blob/main/_templates/template_physics.ipynb) · [Raw URL (Kaggle)](https://raw.githubusercontent.com/javago101/javago101.github.io/main/_templates/template_physics.ipynb) |
 | **Chemistry** | [`template_chemistry.ipynb`](template_chemistry.ipynb) | *(renders natively)* | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/javago101/javago101.github.io/blob/main/_templates/template_chemistry.ipynb) · [Raw URL (Kaggle)](https://raw.githubusercontent.com/javago101/javago101.github.io/main/_templates/template_chemistry.ipynb) |
 | **History / Humanities** | [`template_humanities.tex`](template_humanities.tex) | [`template_humanities.md`](template_humanities.md) | Import `.tex` into Overleaf via GitHub, or copy `.md` to `notes/<course>/` |
+| **ML Paper Memo** | [`template_paper_memo.md`](template_paper_memo.md) | *(renders natively)* | 1-page critical research memo (insight, hidden assumptions, minimal ablation) — copy into `notes/deep-learning/` |
 
 ## Cloud Workflow (Google Colab & Kaggle)
 

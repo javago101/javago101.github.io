@@ -41,4 +41,10 @@ I am an undergraduate student studying **Applied Mathematics** at the **Universi
 B.S. in Applied Mathematics *(in progress)*
 
 - **Focus Areas:** Machine Learning, Convex & Non-Convex Optimization, Probability Theory, and Scientific Computing.
-- **Selected Coursework:** Linear Algebra (Math 115A), Classical Mechanics (Physics 1A), Analysis, and Deep Learning.
+- **Selected Coursework:** Linear Algebra (Math 115A), Mathematical Statistics (Math 170S), Classical Mechanics (Physics 1A), Chemical Structure (Chem 20A).
+
+## Currently (Winter 2027)
+
+- **Foundations:** Deepening proof-based Linear Algebra (Math 115A) and Mathematical Statistics (Math 170S) alongside Physics 1A & Chem 20A.
+- **ML & Research Focus:** Connecting linear-algebraic structure (SVD, low-rank adaptation) and statistical inference (MLE, calibration) to reproducible minimal ML experiments.
+- **Outputs:** Publishing distilled intuition briefs, executable notebooks, and 1-page paper memos under [Lecture Notes](notes/index.qmd).
